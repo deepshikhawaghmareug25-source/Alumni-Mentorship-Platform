@@ -149,8 +149,7 @@ textarea {
     text-transform: uppercase;
 }
 
-.hero-actions,
-.filter-bar {
+.hero-actions {
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
@@ -158,8 +157,7 @@ textarea {
 }
 
 .primary-button,
-.secondary-button,
-.filter-button {
+.secondary-button {
     min-height: 44px;
     border: 0;
     border-radius: 8px;
@@ -177,15 +175,12 @@ textarea {
     background: var(--teal-dark);
 }
 
-.secondary-button,
-.filter-button {
+.secondary-button {
     color: var(--navy);
     background: #fff;
     border: 1px solid var(--line);
 }
 
-.filter-button.active,
-.filter-button:hover,
 .secondary-button:hover {
     color: #fff;
     background: var(--navy);
@@ -269,10 +264,6 @@ textarea {
     grid-template-columns: 132px minmax(0, 1fr);
     gap: 18px;
     padding: 18px;
-}
-
-.mentor-card.hide {
-    display: none;
 }
 
 .mentor-card img {

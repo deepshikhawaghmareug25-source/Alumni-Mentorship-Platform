@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alumni Mentorship Platform</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="site-header">
+        <nav class="navbar">
+            <a class="brand" href="#top" aria-label="Alumni Mentorship home">
+                <span class="brand-mark">A</span>
+                <span>AlumniConnect</span>
+            </a>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <div class="nav-links" id="navLinks">
+                <a href="#mentors">Mentors</a>
+                <a href="#booking">Book Session</a>
+                <a href="#forum">Forum</a>
+                <a href="#dashboard">Dashboard</a>
+            </div>
+        </nav>
+    </header>
+
+    <main id="top">
+        <section class="hero">
+            <div class="hero-content">
+                <p class="eyebrow">Student and alumni mentorship hub</p>
+                <h1>Find alumni mentors, request sessions, and learn together.</h1>
+                <div class="hero-actions">
+                    <a class="primary-button" href="#booking">Request a mentor</a>
+                    <a class="secondary-button" href="#mentors">Browse mentors</a>
+                </div>
+            </div>
+
+            <div class="hero-panel" aria-label="Platform snapshot">
+                <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=80" alt="Students working together">
+                <div class="snapshot-row">
+                    <span>Available mentors</span>
+                    <strong id="mentorCount">4</strong>
+                </div>
+                <div class="snapshot-row">
+                    <span>Open requests</span>
+                    <strong id="requestCount">2</strong>
+                </div>
+                <div class="snapshot-row">
+                    <span>Forum posts</span>
+                    <strong id="forumCount">3</strong>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="mentors">
+            <div class="section-heading">
+                <p class="eyebrow">Mentor profiles</p>
+                <h2>Choose a mentor by domain</h2>
+            </div>
+
+            <div class="filter-bar" aria-label="Filter mentors">
+                <button class="filter-button active" data-filter="all">All</button>
+                <button class="filter-button" data-filter="web">Web</button>
+                <button class="filter-button" data-filter="data">Data</button>
+                <button class="filter-button" data-filter="career">Career</button>
+            </div>
+
+            <div class="mentor-grid">
+                <article class="mentor-card" data-domain="web">
+                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=500&q=80" alt="Portrait of mentor Priya Sharma">
+                    <div>
+                        <span class="tag">Web Development</span>
+                        <h3>Priya Sharma</h3>
+                        <p class="experience">5 years experience</p>
+                        <p>Frontend engineer helping students with HTML, CSS, responsive design, and portfolio projects.</p>
+                        <p class="availability">Available: Mon, Wed, Fri</p>
+                    </div>
+                </article>
+
+                <article class="mentor-card" data-domain="data">
+                    <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=500&q=80" alt="Portrait of mentor Arjun Mehta">
+                    <div>
+                        <span class="tag">Data Analytics</span>
+                        <h3>Arjun Mehta</h3>
+                        <p class="experience">4 years experience</p>
+                        <p>Data analyst guiding learners through Excel, SQL basics, dashboards, and interview preparation.</p>
+                        <p class="availability">Available: Tue, Thu</p>
+                    </div>
+                </article>
+
+                <article class="mentor-card" data-domain="career">
+                    <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=500&q=80" alt="Portrait of mentor Neha Rao">
+                    <div>
+                        <span class="tag">Career Guidance</span>
+                        <h3>Neha Rao</h3>
+                        <p class="experience">7 years experience</p>
+                        <p>Product manager supporting students with resumes, communication, internships, and planning.</p>
+                        <p class="availability">Available: Sat, Sun</p>
+                    </div>
+                </article>
+
+                <article class="mentor-card" data-domain="web">
+                    <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=500&q=80" alt="Portrait of mentor Kabir Singh">
+                    <div>
+                        <span class="tag">Full Stack</span>
+                        <h3>Kabir Singh</h3>
+                        <p class="experience">6 years experience</p>
+                        <p>Software developer mentoring students on project structure, backend basics, and GitHub readiness.</p>
+                        <p class="availability">Available: Wed, Sat</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="section split-section" id="booking">
+            <div class="section-heading">
+                <p class="eyebrow">Booking requests</p>
+                <h2>Request a mentorship session</h2>
+            </div>
+
+            <form class="booking-form" id="bookingForm">
+                <label>
+                    Your name
+                    <input type="text" id="studentName" placeholder="Enter your name" required>
+                </label>
+
+                <label>
+                    Select mentor
+                    <select id="mentorSelect" required>
+                        <option value="">Choose one</option>
+                        <option>Priya Sharma</option>
+                        <option>Arjun Mehta</option>
+                        <option>Neha Rao</option>
+                        <option>Kabir Singh</option>
+                    </select>
+                </label>
+
+                <label>
+                    Preferred date
+                    <input type="date" id="sessionDate" required>
+                </label>
+
+                <label>
+                    Topic
+                    <textarea id="sessionTopic" rows="4" placeholder="Example: I need help improving my portfolio website." required></textarea>
+                </label>
+
+                <button class="primary-button" type="submit">Send request</button>
+                <p class="form-message" id="bookingMessage" role="status"></p>
+            </form>
+        </section>
+
+        <section class="section split-section forum-section" id="forum">
+            <div class="section-heading">
+                <p class="eyebrow">Open discussion forum</p>
+                <h2>Ask questions and share insights</h2>
+            </div>
+
+            <div class="forum-layout">
+                <form class="forum-form" id="forumForm">
+                    <label>
+                        Your name
+                        <input type="text" id="postAuthor" placeholder="Enter your name" required>
+                    </label>
+
+                    <label>
+                        Discussion topic
+                        <input type="text" id="postTitle" placeholder="Example: How to prepare for interviews?" required>
+                    </label>
+
+                    <label>
+                        Message
+                        <textarea id="postBody" rows="4" placeholder="Write your question or insight." required></textarea>
+                    </label>
+
+                    <button class="primary-button" type="submit">Post discussion</button>
+                </form>
+
+                <div class="post-list" id="postList">
+                    <article class="post-card">
+                        <h3>How should I improve my resume?</h3>
+                        <p>Can alumni suggest what sections are most important for a second-year student?</p>
+                        <span>Posted by Riya</span>
+                    </article>
+                    <article class="post-card">
+                        <h3>Best way to start with web development</h3>
+                        <p>I know basic HTML. Should I learn CSS layout or JavaScript first?</p>
+                        <span>Posted by Aman</span>
+                    </article>
+                    <article class="post-card">
+                        <h3>Internship interview tips</h3>
+                        <p>Sharing a checklist: revise projects, practice intro, and prepare GitHub links.</p>
+                        <span>Posted by Neha Rao</span>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="dashboard">
+            <div class="section-heading">
+                <p class="eyebrow">Dashboard</p>
+                <h2>Manage platform activity</h2>
+            </div>
+
+            <div class="stats-grid">
+                <article class="stat-card">
+                    <span>Mentors</span>
+                    <strong>4</strong>
+                </article>
+                <article class="stat-card">
+                    <span>Booking requests</span>
+                    <strong id="dashboardRequestCount">2</strong>
+                </article>
+                <article class="stat-card">
+                    <span>Forum discussions</span>
+                    <strong id="dashboardForumCount">3</strong>
+                </article>
+                <article class="stat-card">
+                    <span>Available domains</span>
+                    <strong>3</strong>
+                </article>
+            </div>
+
+            <div class="dashboard-table">
+                <div class="table-header">
+                    <span>Student</span>
+                    <span>Mentor</span>
+                    <span>Date</span>
+                    <span>Status</span>
+                </div>
+
+                <div id="requestList">
+                    <div class="table-row">
+                        <span>Meera</span>
+                        <span>Priya Sharma</span>
+                        <span>2026-07-10</span>
+                        <span class="status pending">Pending</span>
+                    </div>
+                    <div class="table-row">
+                        <span>Rahul</span>
+                        <span>Arjun Mehta</span>
+                        <span>2026-07-12</span>
+                        <span class="status approved">Approved</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>AlumniConnect frontend project using HTML, CSS, and simple JavaScript.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
